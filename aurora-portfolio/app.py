@@ -11,7 +11,8 @@ import os
 import random
 from datetime import datetime
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
+ON_VERCEL = os.environ.get("VERCEL") == "1"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "aurora.db")
 
@@ -39,7 +40,8 @@ def init_db():
     conn.commit()
     conn.close()
 
-init_db()
+if not ON_VERCEL:
+    init_db()
 
 # ------------------------------------------------------------------
 # DATA — Edit these to personalise your portfolio in 2 minutes!
@@ -69,13 +71,15 @@ def aurora_reply(text):
 def home():
     # Track visit
     try:
+        if ON_VERCEL:
+            raise RuntimeError("Local analytics disabled on Vercel")
         conn = sqlite3.connect(DB_PATH)
         conn.execute("INSERT INTO visits (visited_at) VALUES (?)", (datetime.now().isoformat(),))
         conn.commit()
         conn.close()
     except Exception:
         pass
-    return render_template("index.html", owner=OWNER, projects=PROJECTS, skills=SKILLS)
+    return render_template("index.html", owner=OWNER, projects=PROJECTS, skills=SKILLS, on_vercel=ON_VERCEL)
 
 
 @app.route("/api/projects")
@@ -85,6 +89,8 @@ def api_projects():
 
 @app.route("/api/stats")
 def api_stats():
+    if ON_VERCEL:
+        return jsonify({"visits": None, "messages": None, "projects": len(PROJECTS), "skills": len(SKILLS)})
     try:
         conn = sqlite3.connect(DB_PATH)
         c = conn.cursor()
@@ -100,6 +106,8 @@ def api_stats():
 
 @app.route("/api/contact", methods=["POST"])
 def api_contact():
+    if ON_VERCEL:
+        return jsonify({"ok": False, "error": "Please use the email contact option."}), 503
     data = request.get_json(silent=True) or {}
     if not isinstance(data, dict):
         return jsonify({"ok": False, "error": "Invalid request"}), 400

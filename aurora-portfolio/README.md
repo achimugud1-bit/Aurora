@@ -26,3 +26,6 @@ The fixed canvas spans every section and responds to pointer movement with sharp
 
 ## Final interaction refinement
 Particles drift about 32% faster and translate vertically with document scrolling, wrapping seamlessly. A precise dot-and-ring mouse cursor expands over controls; touch, text-entry and reduced-motion users retain native cursors.
+
+## Vercel deployment
+Run `npx vercel@latest --prod` in this folder, or import this folder as a Git repository into Vercel. Use Flask auto-detection and default build/output settings. Static assets live in public/static. On Vercel the contact form opens a prefilled email draft; it does not store messages or send automatically. Local SQLite remains available when running python app.py outside Vercel. Visit analytics are disabled on Vercel. Review the public résumé for private information before deploying.
