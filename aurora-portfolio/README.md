@@ -1,31 +1,38 @@
-# Aurora — David Achimugu portfolio
+# Aurora portfolio
 
-A responsive Flask portfolio with an interactive full-page canvas particle network, restrained hover effects, scroll reveals, real project links, a résumé, contact form and rule-based portfolio guide. No frontend build or external CDN is required.
+A server-rendered portfolio with technical case studies, an animated Canvas background, a downloadable CV, a contact form and a rule-based portfolio guide.
 
-## Run locally
+## Architecture
 
-```bash
-python3 -m venv .venv
+Flask renders `templates/index.html` with Jinja using project and skill data from `app.py`. CSS, JavaScript, WebP assets and the CV are served from `public/static`. JavaScript handles the mobile menu, reduced motion, Canvas drawing, project-card tilt, chat and contact form. The guide uses keyword rules.
+
+| Endpoint | Role |
+| --- | --- |
+| GET `/` | Portfolio |
+| GET `/api/projects` | Project catalog and source links |
+| GET `/api/stats` | Project, skill, visit and message counts |
+| POST `/api/contact` | Validate and save a local message |
+| POST `/api/chat` | Reply to a question about projects, skills or contact |
+| GET `/health` | Liveness response |
+
+On a writable host, Python's SQLite module creates `visits(id, visited_at)` and `messages(id, name, email, message, created_at)`. The message and visit tables are independent. Under `VERCEL=1`, the application skips SQLite initialization and the contact form opens an email draft. The stats API returns null visit and message counts in that mode.
+
+## Run and test
+
+From this directory with Python 3.12:
+
+```sh
+python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-python app.py
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m flask --app app run
 ```
 
-Open http://127.0.0.1:5000. On Windows use `.venv\Scripts\activate`.
+Open http://127.0.0.1:5000. Set `AURORA_DB_PATH` to a writable path to override the default local database, `aurora.db`. Local tests use a temporary database.
 
-## Customize
+## Deploy
 
-Edit OWNER, PROJECTS and SKILLS in app.py; biography, experience and links in templates/index.html. Replace the assets in static/assets if needed. Project cards use the supplied real website screenshots. Confirm descriptions and public contact information before deployment.
+The public portfolio is at https://aurora-delta-two.vercel.app/. Use this directory as the project root on a Flask-compatible host, with `app.py` as the entry point and `requirements.txt` as its dependency manifest. Use the platform's Vercel mode for email drafts, or use a WSGI host with a persistent disk and point `AURORA_DB_PATH` at that disk for SQLite contact storage. The GitHub workflow runs from the repository root and executes tests in this folder.
 
-## Contact and deployment
-
-The contact form stores submissions in aurora.db (created at startup); it does not send email. The assistant is rule-based, not an external AI. For public deployment, use a production WSGI server, persistent storage, HTTPS, rate limiting, spam prevention and a private process to retrieve submissions. Do not publish the SQLite database. The included CV contains personal contact information; review before publicly hosting it.
-
-## Aurora edition
-The fixed canvas spans every section and responds to pointer movement with sharp connecting lines and gently attracted particles. Pause motion or use your operating system reduced-motion preference. No external runtime dependencies were added.
-
-## Final interaction refinement
-Particles drift about 32% faster and translate vertically with document scrolling, wrapping seamlessly. A precise dot-and-ring mouse cursor expands over controls; touch, text-entry and reduced-motion users retain native cursors.
-
-## Vercel deployment
-Run `npx vercel@latest --prod` in this folder, or import this folder as a Git repository into Vercel. Use Flask auto-detection and default build/output settings. Static assets live in public/static. On Vercel the contact form opens a prefilled email draft; it does not store messages or send automatically. Local SQLite remains available when running python app.py outside Vercel. Visit analytics are disabled on Vercel. Review the public résumé for private information before deploying.
+SQLite storage requires backups and access controls for contact data. A shared-disk setup, production contact delivery, and performance benchmarks are outside the local verification.

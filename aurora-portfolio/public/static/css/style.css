@@ -15,3 +15,14 @@ body{background:radial-gradient(ellipse at 85% 15%,#1d2349 0,transparent 50%),#0
 
 /* Precision pointer, only activated after real mouse input. */
 #precisionCursor{position:fixed;z-index:10000;left:0;top:0;width:27px;height:27px;border:1px solid #a4f6edcc;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:width .15s,height .15s,border-color .15s,background .15s;display:grid;place-items:center;box-shadow:0 0 8px #68d8eb35}#precisionCursor span{width:5px;height:5px;background:#d8fffa;border-radius:50%;box-shadow:0 0 3px #0a162b}#precisionCursor.shown{opacity:1}#precisionCursor.action{width:37px;height:37px;border-color:#bdaaff;background:#9b8cff18}#precisionCursor.pressed{width:20px;height:20px;background:#a4f6ed33}@media(hover:hover) and (pointer:fine){html.custom-pointer,html.custom-pointer *{cursor:none!important}}@media(prefers-reduced-motion:reduce){#precisionCursor{display:none!important}html.custom-pointer,html.custom-pointer *{cursor:revert!important}}
+
+.project-link + .project-link { margin-inline-start: 1rem; }
+.project-stack { display: flex; flex-wrap: wrap; gap: .35rem .8rem; padding: 0; list-style: none; font-size: .85rem; }
+.case-study { margin-top: 1rem; }
+.case-study summary { cursor: pointer; font-weight: 600; }
+.case-study h4 { margin: .75rem 0 .25rem; }
+.skill-group { display: block; }
+.skill-group ul { margin: .65rem 0 0; padding-inline-start: 1.2rem; }
+.portfolio-mark { display: grid; place-items: center; width: 100%; height: 100%; background: radial-gradient(ellipse, #533689, #141128); color: #fff; font-size: clamp(2rem, 8vw, 5rem); font-weight: 700; }
+:focus-visible { outline: 2px solid #c6b8ff; outline-offset: 4px; }
+.js .reveal:focus-within { opacity: 1; transform: none; }
