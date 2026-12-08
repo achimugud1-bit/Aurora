@@ -1,21 +1,101 @@
-(()=>{'use strict';const $=id=>document.getElementById(id), reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const menu=$('burger'),links=$('navLinks');function closeMenu(){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.06});document.documentElement.classList.add('js');document.querySelectorAll('.reveal').forEach(e=>io.observe(e));}
+'use strict';
 
-// Crisp full-viewport network. All coordinates are in CSS pixels.
-const canvas=$('aurora'),ctx=canvas.getContext('2d'),toggle=$('motionToggle');
-let w=1,h=1,paused=true,frame=0,last=0,nodes=[],scrollYLast=window.scrollY,pointer={x:0,y:0,active:false},cursor={x:0,y:0};
-const colors=['112,235,218','140,185,255','185,155,255'];
-function resize(){w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx?.setTransform(d,0,0,d,0,0);const count=Math.max(32,Math.min(145,Math.round(w*h/10500)));nodes=Array.from({length:count},(_,i)=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*25,vy:(Math.random()-.5)*25,c:colors[i%3]}));draw(0)}
-function line(a,b,c,alpha,width=1){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(${c},${alpha})`;ctx.lineWidth=width;ctx.stroke()}
-function draw(dt){if(!ctx)return;ctx.clearRect(0,0,w,h);const range=Math.min(155,Math.max(105,w*.105)),reach=210;
-if(pointer.active){const k=1-Math.exp(-dt*13);cursor.x+=(pointer.x-cursor.x)*k;cursor.y+=(pointer.y-cursor.y)*k;}
-for(const p of nodes){if(dt){p.x+=p.vx*dt;p.y+=p.vy*dt;if(pointer.active){const dx=cursor.x-p.x,dy=cursor.y-p.y,d=Math.hypot(dx,dy);if(d<reach&&d>25){const force=(1-d/reach)*65*dt;p.x+=dx/d*force;p.y+=dy/d*force}}if(p.x<0||p.x>w){p.vx*=-1;p.x=Math.max(0,Math.min(w,p.x))}if(p.y<0||p.y>h){p.vy*=-1;p.y=Math.max(0,Math.min(h,p.y))}}}
-for(let i=0;i<nodes.length;i++){const p=nodes[i];for(let j=i+1;j<nodes.length;j++){const q=nodes[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<range)line(p,q,p.c,(1-d/range)*.48,.9)}if(pointer.active&&!paused){const d=Math.hypot(p.x-cursor.x,p.y-cursor.y);if(d<reach)line(p,cursor,p.c,(1-d/reach)*.85,1.2)}ctx.beginPath();ctx.arc(p.x,p.y,1.65,0,Math.PI*2);ctx.fillStyle=`rgba(${p.c},.78)`;ctx.fill()}}
-function loop(now){frame=0;if(paused||document.hidden)return;const dt=Math.min((now-(last||now))/1000,.05);last=now;draw(dt);frame=requestAnimationFrame(loop)}
-function sync(){toggle.textContent=paused?'Play motion':'Pause motion';toggle.setAttribute('aria-pressed',String(paused));document.documentElement.classList.toggle('motion-paused',paused);if(!paused&&!document.hidden&&!frame){last=0;frame=requestAnimationFrame(loop)}else if((paused||document.hidden)&&frame){cancelAnimationFrame(frame);frame=0}draw(0)}
-addEventListener('pointermove',e=>{if(e.pointerType==='touch'||paused)return;if(!pointer.active){cursor.x=e.clientX;cursor.y=e.clientY}pointer={x:e.clientX,y:e.clientY,active:true};document.documentElement.style.setProperty('--pointer-x',`${(e.clientX/w-.5)*18}deg`);document.documentElement.style.setProperty('--pointer-y',`${(e.clientY/h-.5)*-18}deg`)},{passive:true});document.documentElement.addEventListener('pointerleave',()=>{pointer.active=false});addEventListener('blur',()=>{pointer.active=false});addEventListener('scroll',()=>{const next=window.scrollY,delta=next-scrollYLast;scrollYLast=next;if(paused||!h)return;for(const p of nodes)p.y=((p.y-delta)%h+h)%h;draw(0)},{passive:true});addEventListener('resize',resize);toggle.addEventListener('click',()=>{paused=!paused;pointer.active=false;sync()});document.addEventListener('visibilitychange',sync);reduce.addEventListener?.('change',e=>{if(e.matches){paused=true;sync()}});resize();sync();
-async function post(path,data){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});return r.json()}
-const form=$('contactForm'),note=$('formNote'),btn=$('cBtn');form.addEventListener('submit',async e=>{e.preventDefault();if(form.dataset.emailMode==='true'){const subject=encodeURIComponent('Portfolio enquiry from '+$('cName').value);const body=encodeURIComponent('Name: '+$('cName').value+'\nEmail: '+$('cEmail').value+'\n\n'+$('cMsg').value);note.textContent='Your email draft will open in your email app. Send it there to complete your message.';window.location.href='mailto:achimugud1@gmail.com?subject='+subject+'&body='+body;return;}btn.disabled=true;btn.textContent='Sending…';note.textContent='';try{const d=await post('/api/contact',{name:$('cName').value,email:$('cEmail').value,message:$('cMsg').value});note.textContent=d.ok?d.message:d.error||'Unable to send.';if(d.ok)form.reset()}catch{note.textContent='Could not reach the server. Please try email instead.'}finally{btn.disabled=false;btn.textContent='Send message'}});
-const fab=$('chatFab'),box=$('chatBox'),input=$('chatInput'),msgs=$('chatMsgs');function chatOpen(open){box.hidden=!open;fab.setAttribute('aria-expanded',String(open));(open?input:fab).focus()}fab.addEventListener('click',()=>chatOpen(box.hidden));$('chatClose').addEventListener('click',()=>chatOpen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!box.hidden)chatOpen(false);closeMenu()}});function add(text,role){const el=document.createElement('div');el.className='msg '+role;el.textContent=text;msgs.append(el);msgs.scrollTop=msgs.scrollHeight;return el}async function ask(text){if(!text.trim())return;add(text,'user');const reply=add('Looking up information…','bot');try{const d=await post('/api/chat',{text});reply.textContent=d.ok?d.reply:'Unable to answer.'}catch{reply.textContent='Server unavailable.'}msgs.scrollTop=msgs.scrollHeight}$('chatForm').addEventListener('submit',e=>{e.preventDefault();ask(input.value);input.value=''});document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
-})();
+const menu = document.getElementById('burger');
+const links = document.getElementById('navLinks');
+document.documentElement.classList.add('js');
+
+function setMenu(open) {
+  links.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+
+menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+
+async function post(path, data) {
+  const response = await fetch(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  return response.json();
+}
+
+const contact = document.getElementById('contactForm');
+const contactStatus = document.getElementById('formNote');
+const contactButton = document.getElementById('cBtn');
+contact.addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = document.getElementById('cName').value;
+  const email = document.getElementById('cEmail').value;
+  const message = document.getElementById('cMsg').value;
+  if (contact.dataset.emailMode === 'true') {
+    const subject = encodeURIComponent('Portfolio enquiry from ' + name);
+    const body = encodeURIComponent('From: ' + email + '\n\n' + message);
+    contactStatus.textContent = 'Send the draft from your email app to complete your message.';
+    window.location.href = 'mailto:achimugud1@gmail.com?subject=' + subject + '&body=' + body;
+    return;
+  }
+  contactButton.disabled = true;
+  contactStatus.textContent = 'Sending message…';
+  try {
+    const result = await post('/api/contact', { name, email, message });
+    contactStatus.textContent = result.message || result.error || 'The message could not be sent.';
+    if (result.ok) contact.reset();
+  } catch {
+    contactStatus.textContent = 'The server did not respond. You can send an email instead.';
+  } finally {
+    contactButton.disabled = false;
+  }
+});
+
+const guideButton = document.getElementById('chatFab');
+const guide = document.getElementById('chatBox');
+const question = document.getElementById('chatInput');
+const replies = document.getElementById('chatMsgs');
+
+function setGuide(open) {
+  guide.hidden = !open;
+  guideButton.setAttribute('aria-expanded', String(open));
+  (open ? question : guideButton).focus();
+}
+
+function appendReply(text) {
+  const line = document.createElement('p');
+  line.textContent = text;
+  replies.append(line);
+  replies.scrollTop = replies.scrollHeight;
+  return line;
+}
+
+async function ask(text) {
+  if (!text.trim()) return;
+  appendReply('You: ' + text);
+  const reply = appendReply('Looking up an answer…');
+  try {
+    const result = await post('/api/chat', { text });
+    reply.textContent = result.reply || result.error || 'No answer is available.';
+  } catch {
+    reply.textContent = 'The guide is unavailable. The case studies are listed under Selected work.';
+  }
+  replies.scrollTop = replies.scrollHeight;
+}
+
+guideButton.addEventListener('click', () => setGuide(guide.hidden));
+document.getElementById('chatClose').addEventListener('click', () => setGuide(false));
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (!guide.hidden && guide.contains(document.activeElement)) setGuide(false);
+  if (links.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.getElementById('chatForm').addEventListener('submit', event => {
+  event.preventDefault();
+  ask(question.value);
+  question.value = '';
+});
+guide.querySelectorAll('[data-q]').forEach(button => button.addEventListener('click', () => ask(button.dataset.q)));

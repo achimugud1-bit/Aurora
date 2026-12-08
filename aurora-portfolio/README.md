@@ -1,6 +1,6 @@
 # Aurora — David Achimugu portfolio
 
-A responsive Flask portfolio with an optional background motion, engineering case studies, source links, a CV, contact form and rule-based portfolio guide. No frontend build or external CDN is required.
+A responsive Flask portfolio with engineering case studies, source links, a CV, contact form and rule-based portfolio guide. No frontend build or external CDN is required.
 
 ## Run locally
 
@@ -20,12 +20,6 @@ Edit OWNER, PROJECTS and SKILLS in app.py; biography, experience and links in te
 ## Contact and deployment
 
 The contact form stores submissions in aurora.db (created at startup); it does not send email. The assistant is rule-based, not an external AI. For public deployment, use a production WSGI server, persistent storage, HTTPS, rate limiting, spam prevention and a private process to retrieve submissions. Do not publish the SQLite database. Review the contact links in the CV before publishing.
-
-## Background motion
-The fixed canvas spans every section and responds to pointer movement with sharp connecting lines and gently attracted particles. Pause motion or use your operating system reduced-motion preference. No external runtime dependencies were added.
-
-## Motion controls
-Motion is paused by default. Visitors can enable it with the motion button. The interface uses the native pointer.
 
 ## Hosted contact
 
@@ -48,7 +42,7 @@ the title shown on the supplied LinkedIn Experience screenshot.
 ## Vercel preview review
 
 Use the existing Aurora Vercel project and its `aurora-portfolio` root. Prepare
-a Git preview from `portfolio/release-review` after publication approval.
+a Git preview from `portfolio/ui-refinement` after publication approval.
 Flask auto-detection runs `app.py` and installs `requirements.txt`.
 The platform sets `VERCEL=1`, which uses email contact and leaves SQLite
 writes disabled. Verify the preview URL, case study images and CV before
