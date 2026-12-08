@@ -3,16 +3,23 @@ from pathlib import Path
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab import __file__ as reportlab_location
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph, SimpleDocTemplate
 
 output = Path(__file__).resolve().parents[1] / "public/static/assets/david-achimugu-cv.pdf"
+fonts = Path(reportlab_location).parent / "fonts"
+pdfmetrics.registerFont(TTFont("CVSans", str(fonts / "Vera.ttf")))
+pdfmetrics.registerFont(TTFont("CVSans-Bold", str(fonts / "VeraBd.ttf")))
+pdfmetrics.registerFontFamily("CVSans", normal="CVSans", bold="CVSans-Bold")
 navy = colors.HexColor("#162337")
-body = ParagraphStyle("Body", fontName="Helvetica", fontSize=10.5, leading=14,
+body = ParagraphStyle("Body", fontName="CVSans", fontSize=10.5, leading=14,
                       textColor=colors.HexColor("#1f2937"), spaceAfter=6)
-name = ParagraphStyle("Name", parent=body, fontName="Helvetica-Bold", fontSize=27,
+name = ParagraphStyle("Name", parent=body, fontName="CVSans-Bold", fontSize=27,
                       leading=33, textColor=navy, spaceAfter=3)
-section = ParagraphStyle("Section", parent=body, fontName="Helvetica-Bold",
+section = ParagraphStyle("Section", parent=body, fontName="CVSans-Bold",
                          fontSize=13, leading=17, textColor=navy,
                          spaceBefore=16, spaceAfter=4, keepWithNext=True)
 contact = ParagraphStyle("Contact", parent=body, fontSize=9.5, leading=13)
