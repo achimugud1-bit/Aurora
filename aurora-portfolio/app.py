@@ -5,16 +5,17 @@ Full-Stack Portfolio | HTML + CSS + JS + Python (Flask)
 Run:  python app.py
 Open: http://127.0.0.1:5000
 """
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, abort
 import sqlite3
 import os
-import random
 from datetime import datetime
+from projects import PROJECTS
 
 app = Flask(__name__, static_folder="public/static", static_url_path="/static")
+app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
 ON_VERCEL = os.environ.get("VERCEL") == "1"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "aurora.db")
+DB_PATH = os.environ.get("AURORA_DB_PATH", os.path.join(BASE_DIR, "aurora.db"))
 
 # ------------------------------------------------------------------
 # DATABASE (SQLite — lightweight, no setup needed)
@@ -46,20 +47,15 @@ if not ON_VERCEL:
 # ------------------------------------------------------------------
 # DATA — Edit these to personalise your portfolio in 2 minutes!
 # ------------------------------------------------------------------
-OWNER = {"name": "David Achimugu", "role": "Software Developer", "location": "Abuja, Nigeria", "tagline": "Building useful, thoughtful software for the web."}
-PROJECTS = [
-    {"id":1,"title":"Abuja Campus Connect","desc":"A student-focused platform for campus events, study groups and academic note sharing.","tech":["Web application"],"url":"https://abuja-campus-connect.vercel.app","label":"Education / Community","mark":"AC"},
-    {"id":2,"title":"CodeShare","desc":"A code-sharing platform for sharing snippets, with syntax highlighting and browser-based code execution.","tech":["Developer tools"],"url":"https://codeshare-five-beta.vercel.app","label":"Developer productivity","mark":"</>"},
-    {"id":3,"title":"Canlis","desc":"A recreation of a fine-dining restaurant website, focused on presentation, photography and reservation navigation.","tech":["Website recreation"],"url":"https://maincanlis.vercel.app","label":"Hospitality / Web design","mark":"C"},
-]
-SKILLS = [{"name":n} for n in ["Python", "HTML", "CSS", "JavaScript", "Problem-solving", "Programming", "Debugging"]]
+OWNER = {"name": "David Achimugu", "role": "Software Engineer", "location": "Abuja, Nigeria"}
+SKILLS = [{"name": name} for name in ("Python", "Flask", "JavaScript", "SQL", "SQLite", "Git")]
 
 def aurora_reply(text):
     t = text.lower().strip()
     if any(w in t for w in ["skill", "stack", "language", "tech"]):
         return "David's skills include " + ", ".join(s["name"] for s in SKILLS) + "."
     if any(w in t for w in ["project", "work", "portfolio"]):
-        return "Explore " + ", ".join(p["title"] for p in PROJECTS) + " in Selected work. Each project has a live website link."
+        return "Explore " + ", ".join(p["title"] for p in PROJECTS) + " in Selected work. Case studies include source and demo status."
     if any(w in t for w in ["hire", "contact", "email", "intern", "job"]):
         return "You can contact David using the form or email achimugud1@gmail.com."
     return "I'm a rule-based portfolio guide. Ask about David's skills, projects or contact details."
@@ -80,6 +76,14 @@ def home():
     except Exception:
         pass
     return render_template("index.html", owner=OWNER, projects=PROJECTS, skills=SKILLS, on_vercel=ON_VERCEL)
+
+
+@app.route("/work/<slug>")
+def case_study(slug):
+    project = next((project for project in PROJECTS if project["slug"] == slug), None)
+    if project is None:
+        abort(404)
+    return render_template("case_study.html", project=project)
 
 
 @app.route("/api/projects")
@@ -140,8 +144,8 @@ def api_chat():
     if not isinstance(data, dict):
         return jsonify({"ok": False, "error": "Invalid request"}), 400
     text = str(data.get("text") or "").strip()
-    if not text:
-        return jsonify({"ok": False, "error": "Empty message"}), 400
+    if not text or len(text) > 1000:
+        return jsonify({"ok": False, "error": "Enter a message of up to 1,000 characters."}), 400
     reply = aurora_reply(text)
     return jsonify({"ok": True, "reply": reply})
 
