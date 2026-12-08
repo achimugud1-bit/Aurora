@@ -27,8 +27,11 @@ The fixed canvas spans every section and responds to pointer movement with sharp
 ## Motion controls
 Motion is paused by default. Visitors can enable it with the motion button. The interface uses the native pointer.
 
-## Vercel deployment
-Run `npx vercel@latest --prod` in this folder, or import this folder as a Git repository into Vercel. Use Flask auto-detection and default build/output settings. Static assets live in public/static. On Vercel the contact form opens a prefilled email draft; it does not store messages or send automatically. Local SQLite remains available when running python app.py outside Vercel. Visit analytics are disabled on Vercel. Review the public résumé for private information before deploying.
+## Hosted contact
+
+On Vercel, the contact form opens a prefilled email draft and leaves local
+analytics disabled. Local runs can store messages in SQLite. The CV is a
+static public download.
 
 ## Review branch
 
