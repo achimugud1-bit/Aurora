@@ -51,12 +51,12 @@ class PortfolioSmoke(unittest.TestCase):
             result.close()
 
     def test_projects_health_and_cv(self):
-        self.assertEqual([project["slug"] for project in self.client.get("/api/projects").json], ["aurora"])
+        self.assertEqual([project["slug"] for project in self.client.get("/api/projects").json], ["campus-connect", "clearpage", "codeshare", "aurora"])
         self.assertEqual(self.client.get("/health").status_code, 200)
         with self.client.get("/static/assets/david-achimugu-cv.pdf") as cv:
             self.assertEqual(cv.mimetype, "application/pdf")
             self.assertTrue(cv.data.startswith(b"%PDF"))
-        for route in ("/work/unknown", "/work/lunora", "/work/clearpage", "/work/campus-connect", "/static/assets/resume.pdf"):
+        for route in ("/work/unknown", "/work/r-tntd", "/static/assets/r-tntd-review.webp", "/work/lunora", "/work/canlisweb", "/work/maincanlis", "/work/inventory", "/static/assets/resume.pdf"):
             self.assertEqual(self.client.get(route).status_code, 404)
 
     def test_existing_portfolio_guide_and_local_contact(self):
