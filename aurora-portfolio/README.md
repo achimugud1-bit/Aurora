@@ -41,3 +41,13 @@ The downloadable CV source is `scripts/build_cv.py`. Install ReportLab in a
 development environment to regenerate it. Confirm the official employment title
 and any additions to employer experience before publishing. Current copy uses
 the title shown on the supplied LinkedIn Experience screenshot.
+
+## Vercel preview review
+
+Use the existing Aurora Vercel project and its `aurora-portfolio` root. Prepare
+a Git preview from `portfolio/release-review` after publication approval.
+Flask auto-detection runs `app.py` and installs `requirements.txt`.
+The platform sets `VERCEL=1`, which uses email contact and leaves SQLite
+writes disabled. Verify the preview URL, case study images and CV before
+promoting any deployment. The existing production deployment stays in place
+until promotion is approved.

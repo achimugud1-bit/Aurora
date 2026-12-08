@@ -38,3 +38,6 @@ body{background:radial-gradient(ellipse at 85% 15%,#1d2349 0,transparent 50%),#0
 .project-body { padding-inline: 0; }
 .case-study details { margin-top: .8rem; }
 .case-study summary { cursor: pointer; }
+
+.case-study figure { margin: 0; }
+.case-study figcaption { margin-top: .5rem; color: #b9cbdc; font-size: .875rem; }

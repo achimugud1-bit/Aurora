@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ project.desc }}">
-  <title>{{ project.title }} | David Achimugu</title>
+  <title>{{ project.title }}, David Achimugu</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -15,6 +15,7 @@
       <p class="eyebrow">{{ project.label }}</p>
       <h1>{{ project.title }}</h1>
       <p>{{ project.desc }}</p>
+      <p class="readiness">{{ project.readiness }}</p>
     </header>
     <ul class="tech-list" aria-label="Technologies">
       {% for tech in project.tech %}<li>{{ tech }}</li>{% endfor %}
@@ -24,8 +25,11 @@
       {% if project.demo %}<a class="btn secondary" href="{{ project.demo }}">{{ project.demo_label }}</a>{% endif %}
     </div>
     {% if project.image %}
+      <figure>
       <img class="case-image" src="{{ url_for('static', filename='assets/' ~ project.image) }}"
            alt="{{ project.alt }}">
+      <figcaption>{{ project.capture }}</figcaption>
+      </figure>
     {% endif %}
     <section><h2>How it works</h2><p>{{ project.implementation }}</p></section>
     <section><h2>Engineering decision</h2><p>{{ project.decision }}</p></section>
