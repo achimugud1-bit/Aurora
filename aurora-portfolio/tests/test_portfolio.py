@@ -51,7 +51,7 @@ class PortfolioSmoke(unittest.TestCase):
             result.close()
 
     def test_projects_health_and_cv(self):
-        self.assertEqual([project["slug"] for project in self.client.get("/api/projects").json], ["campus-connect", "clearpage", "codeshare", "the-dusk-table"])
+        self.assertEqual([project["slug"] for project in self.client.get("/api/projects").json], ["clearpage", "codeshare", "the-dusk-table", "campus-connect"])
         self.assertEqual(self.client.get("/health").status_code, 200)
         with self.client.get("/static/assets/david-achimugu-cv.pdf") as cv:
             self.assertEqual(cv.mimetype, "application/pdf")
@@ -74,6 +74,7 @@ class PortfolioSmoke(unittest.TestCase):
             self.assertIn("Verification", page)
             if project.get("routes"):
                 self.assertIn("Routes and API", page)
+        self.assertIn("https://extract-text-ten.vercel.app/", home)
         dusk = self.client.get("/work/the-dusk-table").get_data(as_text=True)
         self.assertIn("https://thedusktable.vercel.app/", dusk)
         self.assertNotIn("View source on GitHub", dusk)

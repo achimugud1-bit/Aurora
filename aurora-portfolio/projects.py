@@ -2,20 +2,8 @@
 
 PROJECTS = [
     {
-        "id": 1, "slug": "campus-connect", "title": "Abuja Campus Connect",
-        "label": "Student platform", "readiness": "Deployment-ready with improvements",
-        "desc": "Find campus events and study groups, share study notes and manage event tickets.",
-        "tech": ["Python", "Flask", "SQLite", "pytest"],
-        "source": "https://github.com/achimugud1-bit/abuja_campus_connect",
-        "capture": "Local Campus Connect fixture, revision efe05e2.",
-        "image": "campus-review.webp", "alt": "Abuja Campus Connect landing page with links for students",
-        "implementation": "Flask handles account, event, group and note workflows. SQLite stores application state. A single write transaction protects the last seat when multiple students check out.",
-        "decision": "Keep the database and attachments on the same persistent volume. Stop writers before copying, then check the restored application with a test account.",
-        "evidence": "68 local tests passed, including password revocation, file validation, concurrent seat reservations, mock payment failures and backup restoration.",
-        "limits": "Tests use simulated or mocked payments. Hosted sign-in and persistence still need verification.",
-    },
-    {
         "id": 2, "slug": "clearpage", "title": "Clearpage",
+        "demo": "https://extract-text-ten.vercel.app/", "demo_label": "Open the Clearpage demo",
         "label": "Document workspace", "readiness": "Functional prototype",
         "desc": "Upload document images, review extracted text and export the result.",
         "tech": ["Node.js", "JavaScript", "HTML", "CSS"],
@@ -41,10 +29,22 @@ PROJECTS = [
         "evidence": "Two API tests and eight language detection tests passed locally. Chromium identified the JavaScript sample and opened an exact draft from a copied link in a fresh browser context.",
         "limits": "Use only code you have permission to share. Large snippets use download. The legacy public API is a bounded, temporary library.",
     },
-
+    {
+        "id": 1, "slug": "campus-connect", "title": "Abuja Campus Connect",
+        "label": "Student platform", "readiness": "Deployment-ready with improvements",
+        "desc": "Find campus events and study groups, share study notes and manage event tickets.",
+        "tech": ["Python", "Flask", "SQLite", "pytest"],
+        "source": "https://github.com/achimugud1-bit/abuja_campus_connect",
+        "capture": "Local Campus Connect fixture, revision efe05e2.",
+        "image": "campus-review.webp", "alt": "Abuja Campus Connect landing page with links for students",
+        "implementation": "Flask handles account, event, group and note workflows. SQLite stores application state. A single write transaction protects the last seat when multiple students check out.",
+        "decision": "Keep the database and attachments on the same persistent volume. Stop writers before copying, then check the restored application with a test account.",
+        "evidence": "68 local tests passed, including password revocation, file validation, concurrent seat reservations, mock payment failures and backup restoration.",
+        "limits": "Tests use simulated or mocked payments. Hosted sign-in and persistence still need verification.",
+    },
 ]
 
-PROJECTS.insert(3, {
+PROJECTS.insert(2, {
     "id": 5, "slug": "the-dusk-table", "title": "The Dusk Table",
     "label": "Independent frontend project", "readiness": "Fictional concept and reservation demo",
     "desc": "A nine-page fictional restaurant website with sample menus, a gallery and a browser-only seating demonstration.",

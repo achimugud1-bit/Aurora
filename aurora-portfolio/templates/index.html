@@ -69,6 +69,7 @@
           <p class="project-stack">{{ project.tech | join(", ") }}</p>
           <div class="case-actions">
             <a class="text-link" href="{{ url_for('case_study', slug=project.slug) }}">Read {{ project.title }} case study</a>
+            {% if project.demo %}<a class="text-link" href="{{ project.demo }}">{{ project.demo_label }}</a>{% endif %}
             {% if project.source %}<a class="text-link" href="{{ project.source }}">Source on GitHub<span class="sr-only"> for {{ project.title }}</span></a>{% endif %}
           </div>
         </div>
