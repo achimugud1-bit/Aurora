@@ -21,7 +21,7 @@ name = ParagraphStyle("Name", parent=body, fontName="CVSans-Bold", fontSize=27,
                       leading=33, textColor=navy, spaceAfter=3)
 section = ParagraphStyle("Section", parent=body, fontName="CVSans-Bold",
                          fontSize=13, leading=17, textColor=navy,
-                         spaceBefore=16, spaceAfter=4, keepWithNext=True)
+                         spaceBefore=12, spaceAfter=4, keepWithNext=True)
 contact = ParagraphStyle("Contact", parent=body, fontSize=9.5, leading=13)
 story = []
 
@@ -36,20 +36,21 @@ add('<link href="mailto:achimugud1@gmail.com">achimugud1@gmail.com</link><br/>'
     '<link href="https://github.com/achimugud1-bit">github.com/achimugud1-bit</link><br/>'
     '<link href="https://aurora-delta-two.vercel.app/">aurora-delta-two.vercel.app</link>', contact)
 add("Professional experience", section)
-add("<b>Software Engineer, Learn2Earn NG</b>")
-# Keep this section above projects so confirmed responsibilities can be added here.
-add("Selected personal projects", section)
-add('<b><link href="https://github.com/achimugud1-bit/abuja_campus_connect">Abuja Campus Connect</link></b><br/>'
-    'Flask and SQLite application for campus events, study groups and notes. '
-    'The local suite covered account security, ticket reservations and backup restoration.')
-add('<b><link href="https://github.com/achimugud1-bit/extract-text">Clearpage</link></b><br/>'
-    'Node.js workspace for extracting text from document images. Mocked tests cover provider errors and timeouts.')
-add('<b><link href="https://github.com/achimugud1-bit/codeshare">CodeShare</link></b><br/>'
-    'Flask and JavaScript snippet editor. Browser testing confirmed that a copied link opens an editable draft.')
+add("<b>Software Engineer, Learn2Earn NG</b><br/>February 2026 to present")
+add('Selected projects I worked on during my time at Learn2Earn NG:')
+add('• <b><link href="https://github.com/achimugud1-bit/abuja_campus_connect">Abuja Campus Connect</link></b>. Worked on student accounts and event ticket reservations using Flask and SQLite. The pytest suite checks what happens when two people try to reserve the last seat.')
+add('• <b><link href="https://github.com/achimugud1-bit/extract-text">Clearpage</link></b>. Worked on a Node.js tool that uses the Groq OCR API to extract text from images. Users can edit the transcript and download it as a text file.')
+add('• <b><link href="https://github.com/achimugud1-bit/codeshare">CodeShare</link></b>. Fixed a bug where the editor sometimes labelled JavaScript as Python. Tested that a shared link opens a snippet as an editable draft.')
+add('Additional project', section)
+add('<b>The Dusk Table</b> · <link href="https://thedusktable.vercel.app/">Live demo</link><br/>'
+    'HTML, CSS, JavaScript, Node.js. Built a static site for a fictional restaurant with a browser-only reservation demo. '
+    'Unit tests cover availability rules, and Chromium checked all nine pages across six viewport widths.')
 add("Technical skills", section)
-add("Python, Flask, Node.js, JavaScript, HTML, CSS, SQL, SQLite and Git")
+add("<b>Languages and web:</b> Python, JavaScript, HTML, CSS, SQL<br/>"
+    "<b>Backend and data:</b> Flask, Node.js, JSON APIs, SQLite, localStorage<br/>"
+    "<b>Testing and workflow:</b> pytest, unittest, Node.js test runner, Chromium, Git, GitHub, Vercel")
 add("Education", section)
-add("City Royal Secondary School, Abuja, Nigeria<br/>September 2021 to July 2024")
+add("Secondary education, Nigeria<br/>September 2021 to July 2024")
 
 SimpleDocTemplate(str(output), pagesize=A4, title="David Achimugu CV", author="David Achimugu",
                   leftMargin=52, rightMargin=52, topMargin=43, bottomMargin=44).build(story)
