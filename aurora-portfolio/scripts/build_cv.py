@@ -36,7 +36,7 @@ add('<link href="mailto:achimugud1@gmail.com">achimugud1@gmail.com</link><br/>'
     '<link href="https://github.com/achimugud1-bit">github.com/achimugud1-bit</link><br/>'
     '<link href="https://aurora-delta-two.vercel.app/">aurora-delta-two.vercel.app</link>', contact)
 add("Professional experience", section)
-add("<b>Software Engineer, Learn2Earn NG</b><br/>February 2026 to present, Abuja, Nigeria")
+add("<b>Software Engineer, Learn2Earn NG</b>")
 # Keep this section above projects so confirmed responsibilities can be added here.
 add("Selected personal projects", section)
 add('<b><link href="https://github.com/achimugud1-bit/abuja_campus_connect">Abuja Campus Connect</link></b><br/>'

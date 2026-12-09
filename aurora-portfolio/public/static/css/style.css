@@ -88,3 +88,27 @@ input, textarea { width: 100%; min-width: 0; border: 1px solid #788474; backgrou
   .introduction { padding-block: 2rem; }
   .project-with-image { grid-template-columns: minmax(0, 1fr); }
 }
+
+.toolkit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.5rem;
+  margin: 1.25rem 0 0;
+}
+.toolkit > div, .route-list > div {
+  border-top: 1px solid currentColor;
+  padding-block: .7rem;
+}
+.toolkit dt { font-weight: 700; }
+.toolkit dd, .route-list dd { margin: .25rem 0 0; }
+.architecture {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-inline-start: 1.5rem;
+}
+.architecture li { padding: .45rem; border-bottom: 1px solid currentColor; }
+.route-list dt { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .toolkit, .architecture { grid-template-columns: minmax(0, 1fr); }
+}

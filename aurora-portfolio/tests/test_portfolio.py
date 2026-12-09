@@ -51,7 +51,7 @@ class PortfolioSmoke(unittest.TestCase):
             result.close()
 
     def test_projects_health_and_cv(self):
-        self.assertEqual([project["slug"] for project in self.client.get("/api/projects").json], ["campus-connect", "clearpage", "codeshare", "aurora"])
+        self.assertEqual([project["slug"] for project in self.client.get("/api/projects").json], ["campus-connect", "clearpage", "codeshare", "the-dusk-table", "aurora"])
         self.assertEqual(self.client.get("/health").status_code, 200)
         with self.client.get("/static/assets/david-achimugu-cv.pdf") as cv:
             self.assertEqual(cv.mimetype, "application/pdf")
@@ -63,3 +63,18 @@ class PortfolioSmoke(unittest.TestCase):
         self.assertTrue(self.client.post("/api/chat", json={"text": "skills"}).json["ok"])
         contact = self.client.post("/api/contact", json={"name": "Test", "email": "test@example.invalid", "message": "Fixture"})
         self.assertTrue(contact.json["ok"])
+
+    def test_engineering_content_and_private_source(self):
+        home = self.client.get("/").get_data(as_text=True)
+        for section in ("about", "journey", "skills", "workflow", "projects", "cv", "contact"):
+            self.assertIn(f'id="{section}"', home)
+        for project in PROJECTS:
+            page = self.client.get("/work/" + project["slug"]).get_data(as_text=True)
+            self.assertIn("Architecture", page)
+            self.assertIn("Verification", page)
+            if project.get("routes"):
+                self.assertIn("Routes and API", page)
+        dusk = self.client.get("/work/the-dusk-table").get_data(as_text=True)
+        self.assertIn("https://thedusktable.vercel.app/", dusk)
+        self.assertNotIn("View source on GitHub", dusk)
+        self.assertIn("fictional restaurant", dusk.lower())

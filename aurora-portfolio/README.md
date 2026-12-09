@@ -48,3 +48,14 @@ The platform sets `VERCEL=1`, which uses email contact and leaves SQLite
 writes disabled. Verify the preview URL, case study images and CV before
 promoting any deployment. The existing production deployment stays in place
 until promotion is approved.
+
+## Engineering case studies
+
+The portfolio separates each project’s request flow, storage model, routes,
+verification and limitations. The Dusk Table links to the fictional restaurant
+demo supplied for review. Its source link is omitted while the repository is
+private and the naming review is open.
+
+For Vercel, set the project root to `aurora-portfolio` and the production branch
+to `main`. Deploy the intended Git revision and verify the project routes and
+CV on the production domain. Hosted contact opens an email draft.
