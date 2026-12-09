@@ -42,24 +42,7 @@ PROJECTS = [
         "evidence": "Two API tests and eight language detection tests passed locally. Chromium identified the JavaScript sample and opened an exact draft from a copied link in a fresh browser context.",
         "limits": "Use only code you have permission to share. Large snippets use download. The legacy public API is a bounded, temporary library.",
     },
-    {
-        "id": 6,
-        "slug": "aurora",
-        "title": "Aurora",
-        "label": "Engineering portfolio",
-        "readiness": "Deployment-ready with improvements",
-        "desc": "A Flask portfolio with project case studies, a downloadable CV and accessible navigation.",
-        "tech": ["Python", "Flask", "Jinja", "SQLite", "JavaScript"],
-        "source": "https://github.com/achimugud1-bit/Aurora",
-        "demo": "https://aurora-delta-two.vercel.app/",
-        "demo_label": "Open the currently published version",
-        "image": "aurora-review.webp", "alt": "Aurora’s cream editorial portfolio home page",
-        "capture": "Local browser screenshot of the earlier editorial release.",
-        "implementation": "Flask renders the pages and serves project metadata and the CV. A separate case-study template keeps portfolio content apart from routing. The local contact form stores messages in SQLite.",
-        "decision": "Use a single-column work list and plain navigation. Keep contact on the hosted version through email because its local filesystem cannot provide durable storage.",
-        "evidence": "Local smoke tests cover routes, navigation links, the CV download, and the local contact form and portfolio guide.",
-        "limits": "The published site is the earlier version. Check Vercel’s source revision before treating the live site as current.",
-    },
+
 ]
 
 PROJECTS.insert(3, {
@@ -121,18 +104,7 @@ CASE_DETAILS = {
             ("Hosting", "The build writes to dist using npm run build. The static deployment configuration needs no environment variables. The public link opens the demo only."),
         ],
     },
-    "aurora": {
-        "flow": ("Browser request", "Flask route", "Jinja template and project data"),
-        "sections": [
-            ("Content and storage", "Project records live in Python and feed the homepage, case-study pages and JSON project endpoint. Local SQLite has two independent tables: messages stores contact details and text, and visits records timestamps. Neither table references the project catalogue."),
-            ("Hosted contact", "Hosted mode opens a local email draft and disables SQLite writes. The local API bounds contact fields and inserts with query parameters. The portfolio guide selects a response from rules and does not call an AI provider."),
-            ("Deployment", "The Flask app lives under aurora-portfolio. The Vercel project should track main with that root directory. Check the deployed source revision and PDF route before sharing the production URL."),
-        ],
-        "routes": [("GET /work/<slug>", "Render a project case study, or return 404 for an unknown slug."),
-                   ("GET /api/projects and GET /api/stats", "Expose the portfolio catalogue and environment-dependent counters."),
-                   ("POST /api/contact and POST /api/chat", "Accept local contact messages and return rule-based guide replies."),
-                   ("GET /health", "Report application health.")],
-    },
+
 }
 
 for project in PROJECTS:

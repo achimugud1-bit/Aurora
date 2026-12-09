@@ -46,8 +46,6 @@ add('<b><link href="https://github.com/achimugud1-bit/extract-text">Clearpage</l
     'Node.js workspace for extracting text from document images. Mocked tests cover provider errors and timeouts.')
 add('<b><link href="https://github.com/achimugud1-bit/codeshare">CodeShare</link></b><br/>'
     'Flask and JavaScript snippet editor. Browser testing confirmed that a copied link opens an editable draft.')
-add('<b><link href="https://github.com/achimugud1-bit/Aurora">Aurora</link></b><br/>'
-    'Flask portfolio with engineering case studies, a downloadable CV and automated link checks.')
 add("Technical skills", section)
 add("Python, Flask, Node.js, JavaScript, HTML, CSS, SQL, SQLite and Git")
 add("Education", section)
