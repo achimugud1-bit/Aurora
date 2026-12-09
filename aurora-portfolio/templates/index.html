@@ -15,7 +15,7 @@
       <a class="logo" href="#home">David Achimugu</a>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="navLinks">Menu</button>
       <div class="nav-links" id="navLinks">
-        <a href="#journey">Experience</a><a href="#projects">Work</a><a href="#cv">CV</a><a href="#contact">Contact</a>
+        <a href="#journey">Experience</a><a href="#skills">Skills</a><a href="#projects">Work</a><a href="#cv">CV</a><a href="#contact">Contact</a>
       </div>
     </div>
   </nav>
@@ -25,7 +25,7 @@
         <p class="eyebrow">Software engineer in Abuja, Nigeria</p>
         <h1>{{ owner.name }}</h1>
         <p class="intro">I work at Learn2Earn NG. These case studies explain how my personal projects work, what I tested and where their limits are.</p>
-        <div class="case-actions"><a class="btn primary" href="#projects">View selected work</a><a class="text-link" href="#cv">Download my CV</a></div>
+        <div class="case-actions"><a class="btn primary" href="#projects">View selected work</a><a class="text-link" href="#cv">Download my CV</a><a href="https://github.com/achimugud1-bit">GitHub</a><a href="https://www.linkedin.com/in/david-achimugu-1a82283b1">LinkedIn</a></div>
       </div>
       <img class="portrait" src="{{ url_for('static', filename='assets/portrait.webp') }}" alt="Portrait of David Achimugu">
     </header>
@@ -33,15 +33,20 @@
       <h2 id="experience-title">Experience</h2>
       <div class="experience"><h3>Software Engineer, Learn2Earn NG</h3><p>February 2026 to present, Abuja, Nigeria</p></div>
     </section>
+    <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical skills</h2>
+      <ul class="tech-list">{% for skill in skills %}<li>{{ skill.name }}</li>{% endfor %}</ul>
+    </section>
     <section class="section" id="projects" aria-labelledby="work-title">
       <h2 id="work-title">Selected work</h2>
       {% for project in projects %}
-      <article class="project">
+      <article class="project{{ ' project-with-image' if project.image else '' }}">
         <div>
           <p class="eyebrow">{{ project.label }}</p>
           <h3><a href="{{ url_for('case_study', slug=project.slug) }}">{{ project.title }}</a></h3>
           <p>{{ project.desc }}</p>
           <p class="readiness">{{ project.readiness }}</p>
+          <p class="project-stack">{{ project.tech | join(", ") }}</p>
           <div class="case-actions">
             <a class="text-link" href="{{ url_for('case_study', slug=project.slug) }}">Read {{ project.title }} case study</a>
             <a class="text-link" href="{{ project.source }}">Source on GitHub<span class="sr-only"> for {{ project.title }}</span></a>
