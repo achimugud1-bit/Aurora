@@ -35,11 +35,11 @@ PROJECTS = [
         "desc": "Save local snippets, highlight code and share small snippets as editable drafts.",
         "tech": ["Python", "Flask", "JavaScript"],
         "source": "https://github.com/achimugud1-bit/codeshare",
-        "capture": "Local browser sharing test, revision 3977f26.",
+        "capture": "Local browser sharing test, revision 3df5941.",
         "image": "codeshare-review.webp", "alt": "CodeShare editor showing a temperature conversion snippet opened from a link",
         "implementation": "The editor stores snippets in the current browser. A self-contained URL fragment opens a copy of a small snippet in another browser.",
         "decision": "Sharing does not require a database or send snippet content to the server. The receiving browser opens a draft without running it or adding it to the library.",
-        "evidence": "Two local API tests passed. In Chromium, a fresh browser context opened the exact draft from a copied link.",
+        "evidence": "Two API tests and eight language detection tests passed locally. Chromium identified the JavaScript sample and opened an exact draft from a copied link in a fresh browser context.",
         "limits": "Use only code you have permission to share. Large snippets use download. The legacy public API is a bounded, temporary library.",
     },
     {
