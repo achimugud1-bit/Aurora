@@ -27,7 +27,7 @@ On Vercel, the contact form opens a prefilled email draft and leaves local
 analytics disabled. Local runs can store messages in SQLite. The CV is a
 static public download.
 
-## Review branch
+## Tests
 
 Run `python -m unittest discover -s tests -v` after installing Flask. The smoke
 tests verify case-study routes, anchors, local assets, PDF delivery and the local
@@ -42,7 +42,7 @@ the title shown on the supplied LinkedIn Experience screenshot.
 ## Vercel preview review
 
 Use the existing Aurora Vercel project and its `aurora-portfolio` root. Prepare
-a Git preview from `portfolio/ui-refinement` after publication approval.
+a Git preview from the revision being reviewed.
 Flask auto-detection runs `app.py` and installs `requirements.txt`.
 The platform sets `VERCEL=1`, which uses email contact and leaves SQLite
 writes disabled. Verify the preview URL, case study images and CV before
