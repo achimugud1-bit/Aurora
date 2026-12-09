@@ -8,13 +8,11 @@ PROJECTS = [
         "tech": ["Python", "Flask", "SQLite", "pytest"],
         "source": "https://github.com/achimugud1-bit/abuja_campus_connect",
         "capture": "Local Campus Connect fixture, revision efe05e2.",
-        "demo": "https://abuja-campus-connect.vercel.app/",
-        "demo_label": "Open the published campus demo",
         "image": "campus-review.webp", "alt": "Abuja Campus Connect landing page with links for students",
         "implementation": "Flask handles account, event, group and note workflows. SQLite stores application state. A single write transaction protects the last seat when multiple students check out.",
         "decision": "Keep the database and attachments on the same persistent volume. Stop writers before copying, then check the restored application with a test account.",
         "evidence": "68 local tests passed, including password revocation, file validation, concurrent seat reservations, mock payment failures and backup restoration.",
-        "limits": "The public demo precedes these review changes. Tests use simulated or mocked payments. Live payments and hosted persistence still need verification.",
+        "limits": "Tests use simulated or mocked payments. Hosted sign-in and persistence still need verification.",
     },
     {
         "id": 2, "slug": "clearpage", "title": "Clearpage",
@@ -31,6 +29,7 @@ PROJECTS = [
     },
     {
         "id": 4, "slug": "codeshare", "title": "CodeShare",
+        "demo": "https://codeshare-five-beta.vercel.app/", "demo_label": "Open the CodeShare demo",
         "label": "Developer tool", "readiness": "Functional prototype",
         "desc": "Save local snippets, highlight code and share small snippets as editable drafts.",
         "tech": ["Python", "Flask", "JavaScript"],

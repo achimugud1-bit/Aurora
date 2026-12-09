@@ -40,7 +40,7 @@ add("<b>Software Engineer, Learn2Earn NG</b><br/>February 2026 to present")
 add('Selected projects I worked on during my time at Learn2Earn NG:')
 add('• <b><link href="https://github.com/achimugud1-bit/abuja_campus_connect">Abuja Campus Connect</link></b>. Worked on student accounts and event ticket reservations using Flask and SQLite. The pytest suite checks what happens when two people try to reserve the last seat.')
 add('• <b><link href="https://github.com/achimugud1-bit/extract-text">Clearpage</link></b>. Worked on a Node.js tool that uses the Groq OCR API to extract text from images. Users can edit the transcript and download it as a text file.')
-add('• <b><link href="https://github.com/achimugud1-bit/codeshare">CodeShare</link></b>. Fixed a bug where the editor sometimes labelled JavaScript as Python. Tested that a shared link opens a snippet as an editable draft.')
+add('• <b><link href="https://github.com/achimugud1-bit/codeshare">CodeShare</link></b> (<link href="https://codeshare-five-beta.vercel.app/">Live demo</link>). Fixed a bug where the editor sometimes labelled JavaScript as Python. Tested that a shared link opens a snippet as an editable draft.')
 add('Additional project', section)
 add('<b>The Dusk Table</b> · <link href="https://thedusktable.vercel.app/">Live demo</link><br/>'
     'HTML, CSS, JavaScript, Node.js. Built a static site for a fictional restaurant with a browser-only reservation demo. '
