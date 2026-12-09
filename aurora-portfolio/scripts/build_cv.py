@@ -34,7 +34,7 @@ add("David Achimugu", name)
 add("Software Engineer, Abuja, Nigeria")
 add('<link href="mailto:achimugud1@gmail.com">achimugud1@gmail.com</link><br/>'
     '<link href="https://github.com/achimugud1-bit">github.com/achimugud1-bit</link><br/>'
-    '<link href="https://aurora-delta-two.vercel.app/">aurora-delta-two.vercel.app</link>', contact)
+    '<link href="https://aurora-tan-three.vercel.app/">aurora-tan-three.vercel.app</link>', contact)
 add("Professional experience", section)
 add("<b>Software Engineer, Learn2Earn NG</b><br/>February 2026 to present")
 add('Selected projects I worked on during my time at Learn2Earn NG:')
